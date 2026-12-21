@@ -7,7 +7,7 @@ import Button from './Button'
 export function LoginButton() {
   const handleLogin = async () => {
     const supabase = createClient()
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? window.location.origin
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
     await supabase.auth.signInWithOAuth({
       provider: 'google',
