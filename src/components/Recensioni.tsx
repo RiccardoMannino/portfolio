@@ -11,21 +11,26 @@ type RealReview = {
   rating: number
   comment: string
   user_id: string
-  user_name?: string
-  user_email?: string
+  persona: string | null
+  user_avatar: string | null
+}
+
+type AuthenticatedUser = {
+  id: string
+  persona: string | null
 }
 
 type RecensioniProps = {
   reviews: RealReview[]
-  user: any // Riceve lo stato dell'utente dal Server Component
+  currentUser: AuthenticatedUser | null
 }
 
-export function Recensioni({ reviews, user }: RecensioniProps) {
+export function Recensioni({ reviews, currentUser }: RecensioniProps) {
   const [recensioni, setRecensioni] = useState<boolean>(false)
   const hasReviews = reviews && reviews.length > 0
-  const hasAlreadyReviewed = Boolean(
-    user && reviews.some((review) => review.user_id === user.id),
-  )
+  const hasAlreadyReviewed = currentUser
+    ? reviews.some((review) => review.user_id === currentUser.id)
+    : false
 
   return (
     <div className="relative flex min-h-160 flex-col items-center justify-center gap-8 overflow-hidden rounded-md py-12 antialiased">
@@ -36,11 +41,13 @@ export function Recensioni({ reviews, user }: RecensioniProps) {
 
       {/* 2. Blocco di Azione Intermedio (Sotto il titolo, sopra il carosello) */}
       <div className="z-30 flex w-full max-w-md flex-col items-center gap-3 px-4">
-        {user ? (
+        {currentUser ? (
           <div className="flex w-full flex-col items-center gap-2">
             <p className="text-foreground mb-2">
               Autenticato come{' '}
-              <strong className="text-foreground">{user.email}</strong>
+              <strong className="text-foreground">
+                {currentUser.persona || 'utente Google'}
+              </strong>
             </p>
             {hasAlreadyReviewed ? (
               <>
@@ -71,8 +78,8 @@ export function Recensioni({ reviews, user }: RecensioniProps) {
           <div className="bg-background/50 border-foreground shadow-foreground flex w-full flex-col items-center gap-3 rounded-2xl border-2 p-6 text-center shadow">
             <p className="text-foreground text-base">
               {hasReviews
-                ? 'Vuoi lasciare una recensione? Accedi con Google'
-                : 'Non ci sono ancora recensioni. Accedi per lasciare la prima!'}
+                ? 'Accedi con Google per lasciare una recensione.'
+                : 'Non ci sono ancora recensioni. Accedi con Google per lasciare la prima!'}
             </p>
             <LoginButton />
           </div>

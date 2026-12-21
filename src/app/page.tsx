@@ -366,7 +366,20 @@ export default async function Home() {
         className="flex flex-col gap-7 py-24 text-center"
         id="recensioni"
       >
-        <Recensioni reviews={recensioni || []} user={user} />
+        <Recensioni
+          reviews={recensioni || []}
+          currentUser={
+            user
+              ? {
+                  id: user.id,
+                  persona:
+                    user.user_metadata?.full_name ??
+                    user.user_metadata?.name ??
+                    null,
+                }
+              : null
+          }
+        />
       </Container>
       <Container type="section" className="py-24" id="contact">
         <ContactForm />

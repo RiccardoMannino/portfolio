@@ -14,9 +14,8 @@ type InfiniteMovingCardsProps = {
     comment: string
     user_id: string
     // Aggiungiamo nome ed e-mail se in futuro vorrai recuperarli da Google Auth
-    persona?: string
-    user_email?: string
-    user_avatar?: string
+    persona: string | null
+    user_avatar: string | null
   }[]
   direction?: 'left' | 'right'
   speed?: 'fast' | 'normal' | 'slow'

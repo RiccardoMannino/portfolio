@@ -60,6 +60,7 @@ export async function addReview(formData: FormData) {
     {
       rating: rating,
       comment: comment,
+      user_id: user.id,
       persona: persona,
       user_avatar: avatar,
     },
