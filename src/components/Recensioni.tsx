@@ -106,11 +106,11 @@ export function Recensioni({
                     Aggiungi recensione
                   </Button>
                 )}
-                <span className="text-foreground text-base">Oppure</span>
                 {recensioni && (
                   <ReviewForm closeForm={() => setRecensioni(!recensioni)} />
                 )}
                 <LogOut />
+                <span className="text-foreground text-base">Oppure</span>
               </>
             )}
           </div>
