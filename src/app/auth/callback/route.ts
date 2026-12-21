@@ -1,20 +1,45 @@
+import { createServerClient } from '@supabase/ssr'
+import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/server'
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
   const homeUrl = new URL('/', origin)
+  const providerError = searchParams.get('error')
 
-  if (code) {
-    const supabase = await createClient()
-
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-
-    if (!error) {
-      return NextResponse.redirect(homeUrl)
-    }
+  if (providerError || !code) {
+    homeUrl.searchParams.set('authError', 'oauth')
+    return NextResponse.redirect(homeUrl)
   }
 
-  return NextResponse.redirect(homeUrl)
+  const cookieStore = await cookies()
+  const response = NextResponse.redirect(homeUrl)
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll()
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            cookieStore.set(name, value, options)
+            response.cookies.set(name, value, options)
+          })
+        },
+      },
+    },
+  )
+
+  const { error } = await supabase.auth.exchangeCodeForSession(code)
+
+  if (error) {
+    console.error('Supabase OAuth callback failed:', error.message)
+    homeUrl.searchParams.set('authError', 'callback')
+    return NextResponse.redirect(homeUrl)
+  }
+
+  return response
 }

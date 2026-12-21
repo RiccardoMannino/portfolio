@@ -23,9 +23,18 @@ type AuthenticatedUser = {
 type RecensioniProps = {
   reviews: RealReview[]
   currentUser: AuthenticatedUser | null
+  authFailed?: boolean
+  reviewsFailed?: boolean
+  reviewsError?: string | null
 }
 
-export function Recensioni({ reviews, currentUser }: RecensioniProps) {
+export function Recensioni({
+  reviews,
+  currentUser,
+  authFailed = false,
+  reviewsFailed = false,
+  reviewsError = null,
+}: RecensioniProps) {
   const [recensioni, setRecensioni] = useState<boolean>(false)
   const hasReviews = reviews && reviews.length > 0
   const hasAlreadyReviewed = currentUser
@@ -38,6 +47,22 @@ export function Recensioni({ reviews, currentUser }: RecensioniProps) {
       <h1 className="text-foreground text-center text-[clamp(1.5rem,4vw,2.25rem)] font-bold">
         Recensioni
       </h1>
+
+      {authFailed && (
+        <p role="alert" className="text-foreground text-center">
+          Accesso Google non completato. Verifica la chiave API Supabase, il
+          provider Google e gli URL di redirect.
+        </p>
+      )}
+      {reviewsFailed && (
+        <p role="alert" className="text-foreground text-center">
+          Non è stato possibile caricare le recensioni. Verifica la
+          configurazione e i permessi della tabella Supabase.
+          {reviewsError && (
+            <span className="block">Dettaglio: {reviewsError}</span>
+          )}
+        </p>
+      )}
 
       {/* 2. Blocco di Azione Intermedio (Sotto il titolo, sopra il carosello) */}
       <div className="z-30 flex w-full max-w-md flex-col items-center gap-3 px-4">

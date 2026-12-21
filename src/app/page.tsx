@@ -49,7 +49,12 @@ export const metadata = {
   },
 }
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ authError?: string | string[] }>
+}) {
+  const { authError } = await searchParams
   const supabase = await createClient()
 
   const {
@@ -57,10 +62,14 @@ export default async function Home() {
   } = await supabase.auth.getUser()
 
   // Leggi i dati reali dalla tabella SQL ordinate per data
-  const { data: recensioni } = await supabase
+  const { data: recensioni, error: recensioniError } = await supabase
     .from('recensioni')
     .select('*')
     .order('created_at', { ascending: false })
+
+  if (recensioniError) {
+    console.error('Errore caricamento recensioni Supabase:', recensioniError)
+  }
 
   return (
     <>
@@ -368,6 +377,13 @@ export default async function Home() {
       >
         <Recensioni
           reviews={recensioni || []}
+          authFailed={Boolean(authError)}
+          reviewsFailed={Boolean(recensioniError)}
+          reviewsError={
+            process.env.NODE_ENV === 'development'
+              ? (recensioniError?.message ?? null)
+              : null
+          }
           currentUser={
             user
               ? {
