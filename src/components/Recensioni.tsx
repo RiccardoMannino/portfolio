@@ -54,8 +54,7 @@ export function Recensioni({
 
       {authFailed && (
         <p role="alert" className="text-foreground text-center">
-          Accesso Google non completato. Verifica la chiave API Supabase, il
-          provider Google e gli URL di redirect.
+          Accesso Google non completato.
           {authMessage && (
             <span className="block">Dettaglio: {authMessage}</span>
           )}
@@ -71,8 +70,7 @@ export function Recensioni({
       )}
       {reviewsFailed && (
         <p role="alert" className="text-foreground text-center">
-          Non è stato possibile caricare le recensioni. Verifica la
-          configurazione e i permessi della tabella Supabase.
+          Non è stato possibile caricare le recensioni.
           {reviewsError && (
             <span className="block">Dettaglio: {reviewsError}</span>
           )}
