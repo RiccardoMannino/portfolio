@@ -52,14 +52,23 @@ export const metadata = {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ authError?: string | string[] }>
+  searchParams: Promise<{
+    authError?: string | string[]
+    authMessage?: string | string[]
+    login?: string | string[]
+  }>
 }) {
-  const { authError } = await searchParams
+  const { authError, authMessage, login } = await searchParams
   const supabase = await createClient()
 
   const {
     data: { user },
+    error: authReadError,
   } = await supabase.auth.getUser()
+
+  if (authReadError) {
+    console.error('Errore lettura sessione Supabase:', authReadError.message)
+  }
 
   // Leggi i dati reali dalla tabella SQL ordinate per data
   const { data: recensioni, error: recensioniError } = await supabase
@@ -378,6 +387,14 @@ export default async function Home({
         <Recensioni
           reviews={recensioni || []}
           authFailed={Boolean(authError)}
+          loginSucceeded={login === 'success'}
+          authMessage={
+            process.env.NODE_ENV === 'development'
+              ? ((Array.isArray(authMessage) ? authMessage[0] : authMessage) ??
+                authReadError?.message ??
+                null)
+              : null
+          }
           reviewsFailed={Boolean(recensioniError)}
           reviewsError={
             process.env.NODE_ENV === 'development'
@@ -391,6 +408,7 @@ export default async function Home({
                   persona:
                     user.user_metadata?.full_name ??
                     user.user_metadata?.name ??
+                    user.email ??
                     null,
                 }
               : null

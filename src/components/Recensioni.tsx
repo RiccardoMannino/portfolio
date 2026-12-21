@@ -24,6 +24,8 @@ type RecensioniProps = {
   reviews: RealReview[]
   currentUser: AuthenticatedUser | null
   authFailed?: boolean
+  loginSucceeded?: boolean
+  authMessage?: string | null
   reviewsFailed?: boolean
   reviewsError?: string | null
 }
@@ -32,6 +34,8 @@ export function Recensioni({
   reviews,
   currentUser,
   authFailed = false,
+  loginSucceeded = false,
+  authMessage = null,
   reviewsFailed = false,
   reviewsError = null,
 }: RecensioniProps) {
@@ -52,6 +56,17 @@ export function Recensioni({
         <p role="alert" className="text-foreground text-center">
           Accesso Google non completato. Verifica la chiave API Supabase, il
           provider Google e gli URL di redirect.
+          {authMessage && (
+            <span className="block">Dettaglio: {authMessage}</span>
+          )}
+        </p>
+      )}
+      {loginSucceeded && !currentUser && (
+        <p role="alert" className="text-foreground text-center">
+          Google ha completato l’accesso, ma il server non trova la sessione.
+          {authMessage && (
+            <span className="block">Dettaglio: {authMessage}</span>
+          )}
         </p>
       )}
       {reviewsFailed && (

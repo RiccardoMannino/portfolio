@@ -10,6 +10,12 @@ export async function GET(request: Request) {
 
   if (providerError || !code) {
     homeUrl.searchParams.set('authError', 'oauth')
+    homeUrl.searchParams.set(
+      'authMessage',
+      searchParams.get('error_description') ||
+        providerError ||
+        'Il provider non ha restituito il codice di accesso.',
+    )
     return NextResponse.redirect(homeUrl)
   }
 
@@ -38,8 +44,11 @@ export async function GET(request: Request) {
   if (error) {
     console.error('Supabase OAuth callback failed:', error.message)
     homeUrl.searchParams.set('authError', 'callback')
+    homeUrl.searchParams.set('authMessage', error.message)
     return NextResponse.redirect(homeUrl)
   }
 
+  homeUrl.searchParams.set('login', 'success')
+  response.headers.set('Location', homeUrl.toString())
   return response
 }
