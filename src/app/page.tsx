@@ -18,6 +18,7 @@ import TypewriterEffect from '@/components/TypeWriterEffect'
 import Button from '@/components/Button'
 import NextIconTheme from '@/components/NextIconThemes'
 import { Recensioni } from '@/components/Recensioni'
+import OAuthCodeHandler from '@/components/OAuthCodeHandler'
 import { createClient } from '@/utils/supabase/server'
 
 export const metadata = {
@@ -56,9 +57,10 @@ export default async function Home({
     authError?: string | string[]
     authMessage?: string | string[]
     login?: string | string[]
+    code?: string | string[]
   }>
 }) {
-  const { authError, authMessage, login } = await searchParams
+  const { authError, authMessage, login, code } = await searchParams
   const supabase = await createClient()
 
   const {
@@ -82,6 +84,7 @@ export default async function Home({
 
   return (
     <>
+      <OAuthCodeHandler code={Array.isArray(code) ? code[0] : code} />
       <Container
         transform="translateX(0)"
         translate="translateX(100px)"
