@@ -100,7 +100,7 @@ export default async function Home({
           tecnologie moderne e design funzionale per migliorare la tua presenza
           online.
         </h2>
-        <div className="mt-10 flex w-full gap-6">
+        <div className="mt-10 flex w-full flex-wrap gap-6">
           <Button className="text-background phone:self-center shadow-foreground font-semibold">
             <Link
               className="items-center justify-between text-base font-semibold text-black"
