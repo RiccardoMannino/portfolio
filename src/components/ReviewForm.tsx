@@ -65,7 +65,7 @@ export default function ReviewForm({ closeForm }: { closeForm?: () => void }) {
           htmlFor="comment"
           className="text-foreground text-sm font-medium"
         >
-          Il tuo commento
+          La tua recensione
         </label>
         <textarea
           id="comment"
@@ -73,7 +73,7 @@ export default function ReviewForm({ closeForm }: { closeForm?: () => void }) {
           required
           minLength={3}
           rows={4}
-          placeholder="Scrivi qui cosa ne pensi del mio portfolio..."
+          placeholder="Lascia la tua recensione qui"
           className="text-foreground border-foreground shadow-foreground w-full resize-none rounded-xl border-2 px-4 py-2 shadow-md transition focus:shadow-xs focus:outline-hidden"
         />
       </div>
@@ -81,7 +81,7 @@ export default function ReviewForm({ closeForm }: { closeForm?: () => void }) {
       {/* Pulsante Invia */}
       <Button
         type="submit"
-        className="shadow-foreground bg-primary rounded-full border-2 border-black p-2 text-base font-semibold text-black shadow hover:cursor-pointer"
+        className="shadow-foreground bg-primary self-center rounded-full border-2 border-black p-2 text-base font-semibold text-black shadow hover:cursor-pointer"
       >
         Invia Recensione
       </Button>
