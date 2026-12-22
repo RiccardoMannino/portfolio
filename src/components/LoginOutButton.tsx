@@ -25,8 +25,6 @@ export function LoginButton() {
       }
     } catch {
       setLoginError('Impossibile avviare l’accesso con Google. Riprova.')
-    } finally {
-      window.location.replace('/')
     }
   }
 

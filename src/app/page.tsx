@@ -84,6 +84,7 @@ export default async function Home({
 
   return (
     <>
+      <OAuthCodeHandler code={Array.isArray(code) ? code[0] : code} />
       <Container
         transform="translateX(0)"
         translate="translateX(100px)"
